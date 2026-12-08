@@ -1,0 +1,6 @@
+{
+  "name": "Lojinha Souza",
+  "description": "Catálogo e vitrine de achadinhos da Lojinha Souza com vídeos e painel administrativo protegido.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
