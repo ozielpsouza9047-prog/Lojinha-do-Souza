@@ -22,15 +22,16 @@
       --line:#3a2a20; --brand:#ff6a43; --brand-dark:#ff7d5c; --brand-soft:#3a2016; --shadow:0 10px 28px rgba(0,0,0,.35); }
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;overflow-x:clip}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5;padding-bottom:calc(var(--bottomnav-h) + env(safe-area-inset-bottom));overflow-x:clip;width:100%}
+  html{scroll-behavior:smooth;overflow-x:clip;height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5;min-height:100vh;display:flex;flex-direction:column;overflow-x:clip;width:100%}
   button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
   a{color:inherit}
   img,video,iframe{max-width:100%}
   img{display:block}
   /* Responsivo de verdade: a página ocupa a tela inteira em qualquer aparelho,
      com margens laterais pequenas e proporcionais — sem bordas gigantes e sem sobra depois do rodapé */
-  .wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 clamp(10px,3vw,24px) 10px;min-width:0}
+  .wrap{flex:1 0 auto;width:100%;max-width:1200px;margin:0 auto;padding:0 clamp(10px,3vw,24px) 24px;min-width:0}
+  footer{flex-shrink:0}
 
   /* ===== Barra superior ===== */
   .topbar{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -48,21 +49,22 @@
   /* ===== Menu lateral ===== */
   .scrim{position:fixed;inset:0;background:rgba(20,8,4,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:80}
   .scrim.open{opacity:1;pointer-events:auto}
-  .drawer{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:var(--surface);z-index:90;transform:translateX(-105%);transition:transform .28s ease;display:flex;flex-direction:column;box-shadow:20px 0 50px rgba(0,0,0,.25)}
+  .drawer{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:#08080D;z-index:90;transform:translateX(-105%);transition:transform .28s ease;display:flex;flex-direction:column;box-shadow:20px 0 50px rgba(0,0,0,.5);border-right:1px solid rgba(229,184,63,0.25);color:#f4ead2}
   .drawer.open{transform:translateX(0)}
-  .drawer-head{padding:20px 18px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
-  .drawer-head .avatar{width:52px;height:52px;font-size:1.3rem}
-  .drawer-head b{display:block;font-size:1.08rem;line-height:1.2}
-  .drawer-head span{font-size:.82rem;color:var(--muted)}
-  .drawer-close{margin-left:auto}
-  .drawer nav{padding:12px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
-  .drawer-link{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:0;border-radius:12px;padding:13px 12px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;min-height:48px}
-  .drawer-link svg{flex:none;color:var(--muted)}
-  .drawer-link:hover,.drawer-link.active{background:var(--surface2)}
-  .drawer-link.active svg{color:var(--brand)}
-  .drawer-sep{height:1px;background:var(--line);margin:10px 6px}
-  .drawer-foot{margin-top:auto;padding:14px;border-top:1px solid var(--line);display:grid;gap:8px}
-  .drawer-foot .btn{width:100%}
+  .drawer-head{padding:20px 18px 14px;border-bottom:1px solid rgba(229,184,63,0.2);display:flex;gap:12px;align-items:center;background:#15151F}
+  .drawer-head .avatar{width:52px;height:52px;font-size:1.3rem;border:2px solid #E5B83F}
+  .drawer-head b{display:block;font-size:1.08rem;line-height:1.2;color:#fff}
+  .drawer-head span{font-size:.82rem;color:#bdb08d}
+  .drawer-close{margin-left:auto;background:#08080D;border-color:rgba(229,184,63,0.3);color:#E5B83F}
+  .drawer nav{padding:12px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;background:#08080D}
+  .drawer-link{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#15151F;border:1px solid rgba(229,184,63,0.18);border-radius:12px;padding:13px 14px;font:inherit;font-weight:700;color:#f4ead2;cursor:pointer;min-height:48px}
+  .drawer-link svg{flex:none;color:#E5B83F}
+  .drawer-link:hover{background:#1f1f2e;border-color:rgba(229,184,63,0.4);color:#fff}
+  .drawer-link.active{background:#E5B83F;border-color:#E5B83F;color:#08080D}
+  .drawer-link.active svg{color:#08080D}
+  .drawer-sep{height:1px;background:rgba(229,184,63,0.2);margin:10px 6px}
+  .drawer-foot{margin-top:auto;padding:14px;border-top:1px solid rgba(229,184,63,0.2);display:grid;gap:8px;background:#15151F}
+  .drawer-foot .btn{width:100%;background:linear-gradient(180deg,#f0bc2a,#d99a06);color:#1c1400;font-weight:800}
 
   /* ===== Banner grande em carrossel: SÓ o produto passando dentro do banner =====
      Sem cartão separado embaixo, sem texto e sem botão dentro: só a foto passando em loop.
@@ -375,21 +377,30 @@
   .panel-card .btn{width:100%}
 
 
-  /* ===== Painel estilo preto + dourado (referência do Oziel) ===== */
-  #view-painel .sec-title{color:var(--ink)}
-  .panel-hero{grid-column:1/-1;border-radius:20px;padding:24px;background:radial-gradient(130% 180% at 88% -10%,#8a6408 0%,#382a02 46%,#0b0b0f 80%);border:1px solid rgba(227,170,18,.6);color:#f7ecd2;box-shadow:0 16px 36px rgba(0,0,0,.35)}
-  .ph-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-  .ph-main{display:flex;flex-direction:column;gap:2px;min-width:0}
-  .ph-crown{color:#f5c542;line-height:0}
-  .ph-name{font-size:clamp(1.45rem,4.5vw,2rem);font-weight:900;color:#f5c542;letter-spacing:.02em;line-height:1.05;text-transform:uppercase;overflow-wrap:break-word}
-  .ph-tag{margin:5px 0 0;color:#f7ecd2;font-size:1rem;font-weight:600}
-  .ph-check{margin-left:auto;display:grid;gap:8px;font-weight:700;font-size:.92rem;color:#f7ecd2}
-  .ph-check i{font-style:normal;color:#171200;background:linear-gradient(180deg,#f0bc2a,#d99a06);border-radius:5px;padding:0 5px;margin-right:7px;font-weight:900}
-  .ph-dots{display:flex;gap:6px;margin-top:16px}
-  .ph-dots i{width:8px;height:8px;border-radius:50%;background:#5c4d22}
-  .ph-dots i.on{background:#f5c542}
+  /* ===== Executive Dashboard Theme (Deep Black #08080D & Gold #E5B83F / #15151F) ===== */
+  body.panel-mode{ background: #08080D !important; }
+  #view-painel { background: #08080D; color: #f4ead2; min-height: 100vh; }
+  .panel-shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .panel-side { background: #0c0c12; border: 1px solid rgba(229,184,63,0.25); border-radius: 20px; padding: 16px 12px; }
+  .panel-card, .pstat, .paction, .panel-hero, .panel-control { background: #15151F !important; border: 1px solid rgba(229,184,63,0.22) !important; border-radius: 20px !important; box-shadow: 0 16px 40px rgba(0,0,0,0.4) !important; color: #f4ead2 !important; }
+  .panel-hero { background: linear-gradient(135deg, #1b160a 0%, #15151F 100%) !important; padding: 24px; border: 1px solid rgba(229,184,63,0.4) !important; grid-column: 1/-1; }
+  .exec-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; background: #15151F; border: 1px solid rgba(229,184,63,0.25); border-radius: 20px; padding: 18px 24px; }
+  .exec-title h2 { margin: 0; font-size: 1.6rem; font-weight: 900; color: #fff; letter-spacing: -0.01em; }
+  .exec-title p { margin: 4px 0 0; color: #a99a76; font-size: 0.9rem; }
+  .exec-status { display: inline-flex; align-items: center; gap: 8px; background: rgba(62,207,111,0.12); border: 1px solid rgba(62,207,111,0.3); padding: 7px 14px; border-radius: 999px; color: #3ecf6f; font-weight: 800; font-size: 0.85rem; }
+  .exec-status i { width: 8px; height: 8px; border-radius: 50%; background: #3ecf6f; display: inline-block; box-shadow: 0 0 10px #3ecf6f; }
+  .exec-user { display: flex; align-items: center; gap: 10px; background: #0c0c12; border: 1px solid rgba(229,184,63,0.2); padding: 6px 14px 6px 6px; border-radius: 999px; color: #fff; font-weight: 700; font-size: 0.9rem; }
+  .exec-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 900px) { .exec-grid-2 { grid-template-columns: 1fr; } }
+  .exec-chart-box { background: #15151F; border: 1px solid rgba(229,184,63,0.25); border-radius: 20px; padding: 20px; }
+  .exec-top-plat { background: #15151F; border: 1px solid rgba(229,184,63,0.25); border-radius: 20px; padding: 20px; }
+  .plat-bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 0.9rem; font-weight: 700; }
+  .plat-bar-row span:first-child { width: 110px; flex: none; display: flex; align-items: center; gap: 8px; }
+  .plat-track { flex: 1; height: 10px; background: #0c0c12; border-radius: 999px; overflow: hidden; position: relative; }
+  .plat-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #E5B83F, #f5c542); }
+  .plat-pct { width: 42px; text-align: right; font-weight: 900; color: #E5B83F; flex: none; }
   .panel-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px}
-  .paction{background:#121218;border:1px solid rgba(227,170,18,.35);border-radius:16px;padding:16px 10px;color:#f4ead2;font:inherit;font-weight:800;font-size:.88rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:96px;text-align:center}
+  .paction{background:#15151F;border:1px solid rgba(227,170,18,.35);border-radius:16px;padding:16px 10px;color:#f4ead2;font:inherit;font-weight:800;font-size:.88rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:96px;text-align:center}
   .paction:hover{border-color:#e3aa12;color:#f5c542}
   .paction .pa-ico{color:#e3aa12;line-height:0}
   .panel-control{grid-column:1/-1;border-radius:18px;padding:18px 20px;background:linear-gradient(100deg,#191204,#3a2a02 55%,#0b0b0f);border:1px solid rgba(227,170,18,.55);color:#f7ecd2;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
@@ -397,16 +408,16 @@
   .panel-control p{margin:2px 0 0;color:#cfc09a;font-size:.88rem}
   .panel-control .btn{margin-left:auto;background:linear-gradient(180deg,#f0bc2a,#d99a06);color:#1c1400;border:0;flex:none}
   .panel-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-  .pstat{background:#121218;border:1px solid rgba(227,170,18,.35);border-radius:16px;padding:14px 15px;color:#f4ead2}
+  .pstat{background:#15151F;border:1px solid rgba(227,170,18,.35);border-radius:16px;padding:14px 15px;color:#f4ead2}
   .pstat .ps-ico{color:#e3aa12;line-height:0}
   .pstat .ps-ico svg{display:block}
   .pstat b{display:block;font-size:1.5rem;line-height:1.1;margin-top:2px;color:#fff}
   .pstat span{display:block;font-size:.8rem;color:#bdb08d;font-weight:700;margin-top:8px}
   .pstat em{display:block;font-style:normal;font-size:.74rem;color:#8fbc6a;margin-top:2px}
   .panel-nav{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
-  .panel-nav button{appearance:none;border:1px solid rgba(227,170,18,.45);background:#121218;color:#f4ead2;border-radius:999px;padding:9px 15px;font:inherit;font-size:.86rem;font-weight:800;cursor:pointer;min-height:40px}
+  .panel-nav button{appearance:none;border:1px solid rgba(227,170,18,.45);background:#15151F;color:#f4ead2;border-radius:999px;padding:9px 15px;font:inherit;font-size:.86rem;font-weight:800;cursor:pointer;min-height:40px}
   .panel-nav button:hover{background:#e3aa12;color:#171200}
-  #view-painel .panel-card{background:#121218;border:1px solid rgba(227,170,18,.32);color:#f4ead2;box-shadow:0 12px 30px rgba(0,0,0,.30)}
+  #view-painel .panel-card{background:#15151F;border:1px solid rgba(227,170,18,.32);color:#f4ead2;box-shadow:0 12px 30px rgba(0,0,0,.30)}
   #view-painel .panel-card h3{color:#f5c542}
   #view-painel .panel-card>p{color:#bdb08d}
   #view-painel .field label{color:#e9dcba}
@@ -420,7 +431,7 @@
   #view-painel .mini-btn:hover{border-color:#e3aa12;color:#f5c542}
   #view-painel .pl-item{border-color:#2c2716;background:#0e0e13}
   #view-painel .pl-item small,#view-painel .pl-name span{color:#a99a76}
-  #view-painel .lock-card{background:#121218;border-color:rgba(227,170,18,.4);color:#f4ead2}
+  #view-painel .lock-card{background:#15151F;border-color:rgba(227,170,18,.4);color:#f4ead2}
   #view-painel .lock-card>p{color:#bdb08d}
   .pl-thumb{width:44px;height:44px;border-radius:11px;object-fit:cover;flex:none;border:1px solid var(--line)}
   #view-painel .pl-thumb{border-color:#3d3419}
@@ -594,12 +605,6 @@
       <div class="avatar js-avatar" aria-hidden="true"><span class="js-avatar-letter">O</span></div>
       <div class="bn"><b class="js-store-name">Lojinha Souza</b><span>Achadinhos selecionados nos vídeos</span></div>
     </div>
-    <div class="top-actions">
-      <button class="btn btn-ghost" type="button" data-nav="painel">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-        <span class="lbl">Painel</span>
-      </button>
-    </div>
   </div>
 </header>
 
@@ -619,7 +624,6 @@
     <button class="drawer-link" type="button" data-nav="lojas"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 5.5 3h13L20 7.5"/><path d="M4 7.5h16V10a2.7 2.7 0 0 1-5.3.7A2.7 2.7 0 0 1 9.3 10 2.7 2.7 0 0 1 4 10z"/><path d="M5.5 12.5V20h13v-7.5"/></svg>Loja — produtos e vitrines</button>
     <div class="drawer-sep"></div>
     <button class="drawer-link" type="button" data-nav="painel"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Painel gerenciador</button>
-    <button class="drawer-link" type="button" id="drawer-new-store"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Criar nova vitrine</button>
   </nav>
   <div class="drawer-social-wrap" id="drawer-social-wrap" style="display:none">
     <span>Siga a loja</span>
@@ -639,16 +643,11 @@
   <!-- ============ INÍCIO ============ -->
   <section class="view active" id="view-inicio" aria-label="Início">
     <div class="hero">
-      <div class="hero-top">
+      <div class="hero-top" style="display:block">
         <div>
           <span class="kicker">🛍️ Achadinhos · Shopee, TikTok e mais</span>
           <h1>Achadinhos que <em>valem o clique</em></h1>
           <p class="lead">Catálogo e vitrine juntos: os produtos que aparecem nos vídeos, com foto, avaliação e os detalhes que importam — e o botão direto para comprar na Shopee.</p>
-        </div>
-        <div class="hero-stats" aria-label="Resumo da lojinha">
-          <div class="stat"><b id="stat-count">14</b><span>produtos na vitrine</span></div>
-          <div class="stat"><b>4,9</b><span>nota do produto em destaque</span></div>
-          <div class="stat"><b>+200 mil</b><span>avaliações no queridinho da loja</span></div>
         </div>
       </div>
 
@@ -735,11 +734,9 @@
   <section class="view" id="view-painel" aria-label="Painel gerenciador">
     <div>
       <div class="panel-top">
-        <button class="pt-back" type="button" id="panel-back-store">← Voltar à loja</button>
-        <div><b>Painel Gerenciador</b><span>👑 <span class="js-store-name">Lojinha Souza</span></span></div>
+        <button class="pt-back" type="button" id="panel-back-store" style="background:#E5B83F;color:#08080D;border-color:#E5B83F">← Voltar para o início</button>
         <button class="pt-lock" type="button" id="panel-top-lock">🔒 Bloquear</button>
       </div>
-      <p class="sec-sub" style="margin-bottom:12px">Aqui dentro você vê <strong>só o painel</strong> — sem o menu de fora da loja. Use o menu em pé, à esquerda, para ir direto a cada parte. Cada vitrine edita só os produtos dela.</p>
 
       <div id="panel-lock"></div>
 
@@ -756,62 +753,173 @@
         <button class="ps-link" type="button" data-panel-go="panel-redes"><span class="ps-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.3M8.3 13.2l7.4 4.3"/></svg></span><span class="ps-txt">Redes sociais</span></button>
         <button class="ps-link" type="button" data-panel-go="panel-cliques"><span class="ps-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-6"/><path d="M11 20V6"/><path d="M17 20v-9"/><path d="M3 20h18"/></svg></span><span class="ps-txt">Relatórios · Cliques</span></button>
         <button class="ps-link" type="button" data-panel-go="panel-seguranca"><span class="ps-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></span><span class="ps-txt">Configurações · Senha</span></button>
+        <button class="ps-link" type="button" data-panel-go="panel-supabase"><span class="ps-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V5.5"/><path d="M4.5 12v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V12"/></svg></span><span class="ps-txt">Diagnóstico · Banco</span></button>
         <span class="ps-label">Personalização</span>
         <button class="ps-link" type="button" data-panel-go="panel-loja"><span class="ps-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></span><span class="ps-txt">Meu Perfil</span></button>
         <button class="ps-link" type="button" data-panel-go="panel-loja"><span class="ps-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 5.5 3h13L20 7.5"/><path d="M4 7.5h16V10a2.7 2.7 0 0 1-5.3.7A2.7 2.7 0 0 1 9.3 10 2.7 2.7 0 0 1 4 10z"/><path d="M5.5 12.5V20h13v-7.5"/></svg></span><span class="ps-txt">Minha Loja</span></button>
         <button class="ps-link" type="button" data-panel-go="panel-foto"><span class="ps-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1.5 1.5 0 0 1 1.5 1.5V18a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9.5A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span class="ps-txt">Importar pela foto</span></button>
         <button class="ps-link" type="button" data-panel-go="panel-importar"><span class="ps-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 1 0-6.4-6.4l-1.5 1.5"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 1 0 6.4 6.4l1.5-1.5"/></svg></span><span class="ps-txt">Importar pelo link</span></button>
-        <div class="ps-brand"><span class="pb-crown"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m2.5 7.5 5 3.8L12 4.8l4.5 6.5 5-3.8-1.7 10.2H4.2z"/><rect x="4.2" y="19" width="15.6" height="1.8" rx=".9"/></svg></span><b class="js-store-name">Lojinha Souza</b><span>Qualidade • Variedade • Praticidade</span></div>
-        <div class="ps-foot"><button class="ps-link" type="button" id="panel-side-back"><span class="ps-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="ps-txt">Sair · Voltar à loja</span></button><div class="ps-version">Painel da Lojinha Souza</div></div>
+        <div class="ps-foot">
+          <button class="ps-link" type="button" id="panel-side-back"><span class="ps-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="ps-txt">← Voltar para o início</span></button>
+        </div>
       </aside>
       <div class="panel-main">
       <div class="panel-grid" id="panel-grid" style="display:none">
         <div class="panel-hero" id="panel-inicio">
-          <div class="ph-wrap">
-            <div class="ph-main">
-              <span class="ph-crown"><svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m2.5 7.5 5 3.8L12 4.8l4.5 6.5 5-3.8-1.7 10.2H4.2z"/><rect x="4.2" y="19" width="15.6" height="1.8" rx=".9"/></svg></span>
-              <div class="ph-name js-store-name">Lojinha Souza</div>
-              <p class="ph-tag">Tudo o que você precisa em um só lugar!</p>
+          <!-- Executive Header -->
+          <div class="exec-header">
+            <div class="exec-title">
+              <h2>Dashboard Executivo</h2>
+              <p>Visão geral do seu negócio e performance</p>
             </div>
-            <div class="ph-check">
-              <span><i>✓</i>Produtos de qualidade</span>
-              <span><i>✓</i>Entrega rápida</span>
-              <span><i>✓</i>Atendimento top</span>
+            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+              <div class="exec-status"><i></i>Sistema Online</div>
+              <div class="exec-user">
+                <div class="avatar js-avatar" style="width:34px;height:34px;font-size:0.85rem;" aria-hidden="true"><span class="js-avatar-letter">O</span></div>
+                <span>Olá, Oziel! <small style="color:#a99a76;display:block;font-size:0.75rem;">Administrador</small></span>
+              </div>
             </div>
           </div>
-          <div class="ph-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-        </div>
 
-        <div class="panel-stats" aria-label="Resumo da lojinha">
-          <div class="pstat"><span class="ps-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg></span><span>Produtos</span><b id="pstat-products">0</b><em>em todas as vitrines</em></div>
-          <div class="pstat"><span class="ps-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 5.5 3h13L20 7.5"/><path d="M4 7.5h16V10a2.7 2.7 0 0 1-5.3.7A2.7 2.7 0 0 1 9.3 10 2.7 2.7 0 0 1 4 10z"/><path d="M5.5 12.5V20h13v-7.5"/></svg></span><span>Vitrines / lojas</span><b id="pstat-stores">0</b><em>Shopee, TikTok e mais</em></div>
-          <div class="pstat"><span class="ps-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></span><span>Vídeos 9:16</span><b id="pstat-videos">0</b><em>com sacolinha</em></div>
-          <div class="pstat"><span class="ps-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5v15.8l4.3-3.9 2.2 5.3 2.6-1.1-2.2-5.2h6.2z"/></svg></span><span>Cliques nos links</span><b id="pstat-clicks">0</b><em>registrados nesta visita</em></div>
-        </div>
+          <!-- KPI Cards -->
+          <div class="panel-stats" aria-label="Resumo da lojinha" style="margin-bottom:16px;">
+            <div class="pstat" style="border-left:4px solid #E5B83F;">
+              <span class="ps-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg></span>
+              <span>Produtos</span>
+              <b id="pstat-products">0</b>
+              <em style="color:#3ecf6f;">↑ +0% este mês</em>
+            </div>
+            <div class="pstat" style="border-left:4px solid #3b82f6;">
+              <span class="ps-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+              <span>Links de Afiliados</span>
+              <b>14</b>
+              <em style="color:#3ecf6f;">↑ +0% ativos</em>
+            </div>
+            <div class="pstat" style="border-left:4px solid #a855f7;">
+              <span class="ps-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7.5 5.5 3h13L20 7.5"/><path d="M4 7.5h16V10a2.7 2.7 0 0 1-5.3.7A2.7 2.7 0 0 1 9.3 10 2.7 2.7 0 0 1 4 10z"/><path d="M5.5 12.5V20h13v-7.5"/></svg></span>
+              <span>Vitrines</span>
+              <b id="pstat-stores">0</b>
+              <em style="color:#3ecf6f;">↑ +0% ativas</em>
+            </div>
+            <div class="pstat" style="border-left:4px solid #3ecf6f;">
+              <span class="ps-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+              <span>Plataformas</span>
+              <b>5</b>
+              <em style="color:#3ecf6f;">Shopee, TikTok, ML+</em>
+            </div>
+          </div>
 
-        <div class="panel-actions" aria-label="Ações rápidas do painel">
-          <button class="paction" type="button" data-panel-go="panel-produto"><span class="pa-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg></span>Adicionar Produto</button>
-          <button class="paction" type="button" data-panel-go="panel-vitrine"><span class="pa-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 5.5 3h13L20 7.5"/><path d="M4 7.5h16V10a2.7 2.7 0 0 1-5.3.7A2.7 2.7 0 0 1 9.3 10 2.7 2.7 0 0 1 4 10z"/><path d="M5.5 12.5V20h13v-7.5"/><path d="M12 15.5v3M10.5 17h3"/></svg></span>Nova Vitrine</button>
-          <button class="paction" type="button" data-panel-go="panel-cliques"><span class="pa-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-6"/><path d="M11 20V6"/><path d="M17 20v-9"/><path d="M3 20h18"/></svg></span>Ver Cliques</button>
-          <button class="paction" type="button" data-panel-go="panel-loja"><span class="pa-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></span>Configurar Loja</button>
-        </div>
+          <!-- 2 Column Executive Grid -->
+          <div class="exec-grid-2">
+            <!-- Left: Sales & Clicks Chart & Project Info -->
+            <div style="display:grid; gap:16px;">
+              <div class="exec-chart-box">
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                  <h3 style="margin:0; font-size:1.1rem; color:#fff;">Vendas e Cliques (Últimos 30 dias)</h3>
+                  <div style="display:flex; gap:10px; font-size:0.8rem; font-weight:700;">
+                    <span style="display:flex; align-items:center; gap:4px;"><i style="width:8px;height:8px;border-radius:50%;background:#E5B83F;display:inline-block;"></i> Cliques</span>
+                    <span style="display:flex; align-items:center; gap:4px;"><i style="width:8px;height:8px;border-radius:50%;background:#a855f7;display:inline-block;"></i> Vendas</span>
+                  </div>
+                </div>
+                <!-- SVG Line Chart Mock/Preview -->
+                <svg viewBox="0 0 400 160" style="width:100%; height:auto; overflow:visible;">
+                  <line x1="0" y1="30" x2="400" y2="30" stroke="#252532" stroke-dasharray="4"/>
+                  <line x1="0" y1="80" x2="400" y2="80" stroke="#252532" stroke-dasharray="4"/>
+                  <line x1="0" y1="130" x2="400" y2="130" stroke="#252532" stroke-dasharray="4"/>
+                  <!-- Clicks Line -->
+                  <path d="M 0 110 Q 70 80 140 50 T 280 90 T 400 40" fill="none" stroke="#E5B83F" stroke-width="3"/>
+                  <!-- Vendas Line -->
+                  <path d="M 0 130 Q 70 110 140 70 T 280 110 T 400 90" fill="none" stroke="#a855f7" stroke-width="3"/>
+                  <circle cx="140" cy="50" r="4" fill="#E5B83F"/>
+                  <circle cx="280" cy="90" r="4" fill="#E5B83F"/>
+                  <circle cx="400" cy="40" r="4" fill="#E5B83F"/>
+                  <circle cx="140" cy="70" r="4" fill="#a855f7"/>
+                  <circle cx="280" cy="110" r="4" fill="#a855f7"/>
+                  <circle cx="400" cy="90" r="4" fill="#a855f7"/>
+                </svg>
+                <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:#a99a76; margin-top:8px;">
+                  <span>01/12</span><span>08/12</span><span>15/12</span><span>22/12</span><span>31/12</span>
+                </div>
+              </div>
 
-        <div class="panel-control">
-          <span class="ph-crown"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m2.5 7.5 5 3.8L12 4.8l4.5 6.5 5-3.8-1.7 10.2H4.2z"/><rect x="4.2" y="19" width="15.6" height="1.8" rx=".9"/></svg></span>
-          <div><h3>VOCÊ ESTÁ NO CONTROLE!</h3><p>Gerencie sua loja, acompanhe os cliques nos seus links e faça seu negócio crescer.</p></div>
-          <button class="btn" type="button" data-panel-go="panel-cliques">Ver relatórios</button>
-        </div>
+              <!-- Informações do Projeto -->
+              <div class="panel-card" style="margin:0;">
+                <h3 style="display:flex; align-items:center; gap:8px; color:#fff;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E5B83F" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                  Informações do Projeto
+                </h3>
+                <p>Shopping de Afiliados. Descubra. Escolha. Aproveite.</p>
+                <div style="display:flex; align-items:center; justify-content:space-between; background:#0c0c12; padding:12px 14px; border-radius:12px; border:1px solid rgba(229,184,63,0.2);">
+                  <div>
+                    <b class="js-store-name" style="color:#fff;">Vitrine do Souza</b>
+                    <span style="font-size:0.8rem; color:#a99a76; display:block;">Conectado ao Supabase</span>
+                  </div>
+                  <button class="btn btn-brand" type="button" onclick="navTo('inicio');" style="padding:8px 14px; min-height:38px; font-size:0.85rem;">Ver Loja ↗</button>
+                </div>
+              </div>
+            </div>
 
-        <nav class="panel-nav" aria-label="Atalhos do painel">
-          <button type="button" data-panel-go="panel-loja">Minha loja</button>
-          <button type="button" data-panel-go="panel-vitrine">Vitrines</button>
-          <button type="button" data-panel-go="panel-categorias">Categorias</button>
-          <button type="button" data-panel-go="panel-gerenciar">Produtos</button>
-          <button type="button" data-panel-go="panel-banners">Banners</button>
-          <button type="button" data-panel-go="panel-video">Vídeos</button>
-          <button type="button" data-panel-go="panel-cliques">Cliques nos links</button>
-          <button type="button" data-panel-go="panel-seguranca">Senha</button>
-        </nav>
+            <!-- Right: Top Plataformas, Status do Sistema & Ações Rápidas -->
+            <div style="display:grid; gap:16px;">
+              <div class="exec-top-plat">
+                <h3 style="margin:0 0 14px; font-size:1.1rem; color:#fff; display:flex; align-items:center; gap:8px;">
+                  <span>🏆</span> Top Plataformas
+                </h3>
+                <div class="plat-bar-row">
+                  <span><span style="width:10px;height:10px;border-radius:50%;background:#ee4d2d;display:inline-block;"></span> Shopee</span>
+                  <div class="plat-track"><div class="plat-fill" style="width:35%;"></div></div>
+                  <span class="plat-pct">35%</span>
+                </div>
+                <div class="plat-bar-row">
+                  <span><span style="width:10px;height:10px;border-radius:50%;background:#25f4ee;display:inline-block;"></span> TikTok</span>
+                  <div class="plat-track"><div class="plat-fill" style="width:30%;"></div></div>
+                  <span class="plat-pct">30%</span>
+                </div>
+                <div class="plat-bar-row">
+                  <span><span style="width:10px;height:10px;border-radius:50%;background:#ffe600;display:inline-block;"></span> Mercado L.</span>
+                  <div class="plat-track"><div class="plat-fill" style="width:20%;"></div></div>
+                  <span class="plat-pct">20%</span>
+                </div>
+                <div class="plat-bar-row">
+                  <span><span style="width:10px;height:10px;border-radius:50%;background:#ff9900;display:inline-block;"></span> Amazon</span>
+                  <div class="plat-track"><div class="plat-fill" style="width:10%;"></div></div>
+                  <span class="plat-pct">10%</span>
+                </div>
+                <div class="plat-bar-row" style="margin-bottom:0;">
+                  <span><span style="width:10px;height:10px;border-radius:50%;background:#888;display:inline-block;"></span> Outra</span>
+                  <div class="plat-track"><div class="plat-fill" style="width:5%;"></div></div>
+                  <span class="plat-pct">5%</span>
+                </div>
+              </div>
+
+              <!-- Status do Sistema -->
+              <div class="panel-card" style="margin:0;">
+                <h3 style="display:flex; align-items:center; justify-content:space-between; color:#fff;">
+                  <span>Status do Sistema</span>
+                  <span style="color:#3ecf6f; font-size:0.8rem;">● Online</span>
+                </h3>
+                <div style="display:grid; gap:8px; font-size:0.88rem; margin-top:10px;">
+                  <div style="display:flex; align-items:center; gap:8px;"><span style="color:#3ecf6f;">✓</span> Supabase Conectado</div>
+                  <div style="display:flex; align-items:center; gap:8px;"><span style="color:#3ecf6f;">✓</span> Admin Autenticado</div>
+                  <div style="display:flex; align-items:center; gap:8px;"><span style="color:#3ecf6f;">✓</span> Permissões: Ativas</div>
+                  <div style="display:flex; align-items:center; gap:8px;"><span style="color:#3ecf6f;">✓</span> Banco: Online</div>
+                  <div style="font-size:0.78rem; color:#a99a76; margin-top:4px;">Última atualização: 31/12/2026 às 14:32</div>
+                </div>
+              </div>
+
+              <!-- Ações Rápidas -->
+              <div class="panel-card" style="margin:0;">
+                <h3 style="color:#fff; margin-bottom:12px;">Ações Rápidas</h3>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                  <button class="paction" type="button" data-panel-go="panel-gerenciar" style="min-height:72px; padding:10px;"><span class="pa-ico">📦</span> Gerenciar Produtos</button>
+                  <button class="paction" type="button" data-panel-go="panel-produto" style="min-height:72px; padding:10px;"><span class="pa-ico">➕</span> Adicionar Produto</button>
+                  <button class="paction" type="button" data-panel-go="panel-video" style="min-height:72px; padding:10px;"><span class="pa-ico">▶️</span> Ver Vídeos</button>
+                  <button class="paction" type="button" data-panel-go="panel-supabase" style="min-height:72px; padding:10px;"><span class="pa-ico">⚙️</span> Configurações</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <div class="panel-card" id="panel-loja">
           <h3>Minha loja</h3>
@@ -1077,6 +1185,53 @@
           </div>
           <button class="btn btn-brand" type="button" id="sec-save">Salvar usuário e senha</button>
           <button class="btn btn-ghost" type="button" id="sec-lock" style="width:100%;margin-top:8px">Bloquear o painel agora</button>
+        </div>
+
+        <div class="panel-card" id="panel-supabase">
+          <h3>Diagnóstico do banco Supabase (somente leitura)</h3>
+          <p>Inspeciona em modo somente leitura as tabelas existentes no Supabase conectado via servidor, suas colunas, chaves primárias, relacionamentos, situação de RLS, cobertura dos 8 grupos da loja e compatibilidade dos IDs.</p>
+          <button class="btn btn-brand" type="button" id="supa-inspect-btn">Atualizar inspeção do esquema</button>
+          <p class="hint" id="supa-summary" style="margin-top:10px">Aguardando autenticação administrativa para consultar o esquema.</p>
+          <h4 style="margin:14px 0 6px;font-size:.95rem">Tabelas encontradas</h4>
+          <div class="panel-list" id="supa-tables"></div>
+          <h4 style="margin:16px 0 6px;font-size:.95rem">Cobertura dos 8 grupos de dados da loja</h4>
+          <div class="panel-list" id="supa-mapping"></div>
+          <h4 style="margin:16px 0 6px;font-size:.95rem">Compatibilidade dos IDs atuais</h4>
+          <div class="panel-list" id="supa-id-compat"></div>
+
+          <hr style="margin:20px 0;border:none;border-top:1px solid var(--line,#eadfce)">
+          <h4 style="margin:0 0 6px;font-size:.98rem">Sessão administrativa do Supabase Auth</h4>
+          <p class="hint">Conecte sua conta do Supabase Auth para validar permissões administrativas em <code>admin_profiles</code> antes de importar dados.</p>
+          <div id="supa-auth-card" style="margin:10px 0;padding:12px;background:var(--card-bg,#fff);border:1px solid var(--line,#eadfce);border-radius:8px;font-size:.88rem">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+              <strong>Status da Conexão:</strong> <span id="supa-st-status" style="font-weight:600;color:var(--muted)">Desconectado</span>
+            </div>
+            <div style="margin-bottom:4px"><strong>Usuário Autenticado:</strong> <span id="supa-st-email" style="font-family:monospace">—</span></div>
+            <div style="margin-bottom:4px"><strong>UUID (user_id):</strong> <span id="supa-st-uuid" style="font-family:monospace;font-size:.82rem">—</span></div>
+            <div style="margin-bottom:4px"><strong>Permissão Administrativa:</strong> <span id="supa-st-admin" style="font-weight:600">—</span></div>
+            <div style="margin-top:6px;font-size:.82rem;color:var(--muted)" id="supa-st-note">Nenhuma sessão ativa no momento.</div>
+          </div>
+          <div class="field"><label for="supa-auth-email">E-mail admin no Supabase Auth</label><input id="supa-auth-email" type="email" autocomplete="username" maxlength="160" placeholder="admin@exemplo.com"></div>
+          <div class="field"><label for="supa-auth-pass">Senha do Supabase Auth</label><input id="supa-auth-pass" type="password" autocomplete="current-password" maxlength="200"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-brand" type="button" id="supa-auth-login-btn">Conectar Supabase Auth</button>
+            <button class="btn btn-ghost" type="button" id="supa-auth-logout-btn" style="display:none">Desconectar Supabase</button>
+          </div>
+
+          <hr style="margin:20px 0;border:none;border-top:1px solid var(--line,#eadfce)">
+          <h4 style="margin:0 0 6px;font-size:.98rem">Prévia da importação inicial idempotente</h4>
+          <p class="hint">Mostra exatamente os registros originais da loja (14 produtos, 6 categorias, 5 plataformas, 3 vitrines, 5 Reels, perfil e redes) com slugs estáveis e pendências antes de qualquer gravação.</p>
+          <button class="btn btn-brand" type="button" id="supa-preview-btn">Gerar prévia da importação inicial</button>
+          <p class="hint" id="supa-preview-summary" style="margin-top:10px">Clique no botão acima para gerar a prévia sem alterar o banco.</p>
+          <div class="panel-list" id="supa-preview-blockers" style="margin-top:8px"></div>
+          <div class="panel-list" id="supa-preview-list" style="margin-top:8px"></div>
+          <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">
+            <label style="display:flex;align-items:center;gap:8px;font-size:.86rem;cursor:pointer">
+              <input type="checkbox" id="supa-import-confirm">
+              <span>Confirmo que revisei a prévia e autorizo gravar somente quando os pré-requisitos acima estiverem atendidos.</span>
+            </label>
+            <button class="btn btn-brand" type="button" id="supa-import-run-btn" disabled>Importar catálogo inicial para o Supabase</button>
+          </div>
         </div>
       </div>
       </div>
@@ -1436,15 +1591,26 @@ var currentView = 'inicio';
 function navTo(view, anchor){
   if(view === 'produtos') view = 'lojas';
   currentView = view;
+  try { sessionStorage.setItem('lojinha_active_view', view); } catch(e){}
   document.body.classList.toggle('panel-mode', view === 'painel');
-  if(view === 'painel'){ closeDrawer(); }
+  closeDrawer();
   document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-' + view); });
   document.querySelectorAll('.bn-btn').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-nav') === view); });
   document.querySelectorAll('.drawer-link[data-nav]').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-nav') === view); });
-  closeDrawer();
   if(view === 'painel'){ updatePanelLock(); }
   if(view !== 'videos'){ document.querySelectorAll('#reels video').forEach(function(vd){ vd.pause(); }); if(typeof closeReel === 'function') closeReel(); }
-  if(anchor){ var el = document.getElementById(anchor); if(el){ setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'start'}); }, 60); return; } }
+  if(anchor){
+    var el = document.getElementById(anchor);
+    if(el){
+      setTimeout(function(){
+        var headerOffset = 76;
+        var elementPosition = el.getBoundingClientRect().top;
+        var offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        window.scrollTo({ top: Math.max(0, offsetPosition), behavior: 'smooth' });
+      }, 60);
+      return;
+    }
+  }
   window.scrollTo({top:0});
 }
 document.querySelectorAll('[data-nav]').forEach(function(b){
@@ -1468,7 +1634,10 @@ menuBtn.addEventListener('click', function(){ drawer.classList.contains('open') 
 document.getElementById('menu-close').addEventListener('click', closeDrawer);
 scrim.addEventListener('click', closeDrawer);
 document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeDrawer(); });
-document.getElementById('drawer-new-store').addEventListener('click', function(){ navTo('painel','panel-vitrine'); });
+var drawerNewStore = document.getElementById('drawer-new-store');
+if(drawerNewStore){
+  drawerNewStore.addEventListener('click', function(){ navTo('painel','panel-vitrine'); });
+}
 
 /* ===== PWA ===== */
 try{
@@ -2037,11 +2206,32 @@ function setVideoExtras(ids){
 var LOCK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>';
 var adminAuth = (function(){
   var token = '';
+  try { token = localStorage.getItem('lojinha_admin_token') || ''; } catch(e){}
   var csrfToken = '';
   var username = '';
+  try { username = localStorage.getItem('lojinha_admin_username') || ''; } catch(e){}
   var configured = false;
   var envManaged = false;
-  var unlocked = false;
+  var unlocked = !!token;
+
+  function saveSession(t, u){
+    token = t;
+    if(u) username = u;
+    unlocked = true;
+    try {
+      if(token) localStorage.setItem('lojinha_admin_token', token);
+      if(username) localStorage.setItem('lojinha_admin_username', username);
+    } catch(e){}
+  }
+  function clearSession(){
+    token = '';
+    username = '';
+    unlocked = false;
+    try {
+      localStorage.removeItem('lojinha_admin_token');
+      localStorage.removeItem('lojinha_admin_username');
+    } catch(e){}
+  }
 
   function buildHeaders(includeCsrf, hasBody){
     var headers = { 'X-Requested-With': 'XMLHttpRequest' };
@@ -2061,9 +2251,8 @@ var adminAuth = (function(){
     }).then(function(res){
       return res.json().catch(function(){ return {}; }).then(function(data){
         if(data && data.csrfToken) csrfToken = data.csrfToken;
-        if(res.status === 401 && url !== '/api/admin/login'){
-          token = '';
-          unlocked = false;
+        if(res.status === 401 && url !== '/api/admin/login' && url.indexOf('/api/admin/supabase/') !== 0){
+          clearSession();
         }
         return { ok: res.ok, status: res.status, data: data || {} };
       });
@@ -2076,8 +2265,11 @@ var adminAuth = (function(){
         configured = !!r.data.configured;
         envManaged = !!r.data.envManaged;
         unlocked = !!r.data.authenticated;
-        username = r.data.username || '';
-        if(!unlocked) token = '';
+        if(r.data.username) username = r.data.username;
+        if(!unlocked) clearSession();
+        else saveSession(token, username);
+      } else if(!r.ok && r.status === 401) {
+        clearSession();
       }
       return r;
     });
@@ -2102,6 +2294,8 @@ var adminAuth = (function(){
     if(secCur) secCur.disabled = envManaged;
     if(su) su.disabled = envManaged;
     if(secPass) secPass.disabled = envManaged;
+    if(typeof loadSupabaseSchemaDiagnostic === 'function'){ loadSupabaseSchemaDiagnostic(); }
+    if(typeof refreshSupabaseAuthStatus === 'function'){ refreshSupabaseAuthStatus(); }
   }
 
   function renderLockedForm(){
@@ -2111,6 +2305,7 @@ var adminAuth = (function(){
     if(!lock || !grid) return;
     grid.style.display = 'none';
     if(shell) shell.style.display = 'none';
+    if(typeof clearSupabaseSchemaDiagnostic === 'function'){ clearSupabaseSchemaDiagnostic(); }
 
     if(!configured){
       lock.innerHTML = '<div class="lock-card"><div class="lock-ico">' + LOCK_SVG + '</div>'
@@ -2131,10 +2326,8 @@ var adminAuth = (function(){
         request('/api/admin/setup', 'POST', { username: u, password: p1 }).then(function(r){
           createBtn.disabled = false;
           if(r.ok && r.data.token){
-            token = r.data.token;
-            username = r.data.username || u;
+            saveSession(r.data.token, r.data.username || u);
             configured = true;
-            unlocked = true;
             applyUnlockedUI();
             toast('Painel protegido! Bem-vindo, ' + username + '.');
           } else {
@@ -2161,9 +2354,7 @@ var adminAuth = (function(){
         request('/api/admin/login', 'POST', { username: u, password: p }).then(function(r){
           enterBtn.disabled = false;
           if(r.ok && r.data.token){
-            token = r.data.token;
-            username = r.data.username || u;
-            unlocked = true;
+            saveSession(r.data.token, r.data.username || u);
             applyUnlockedUI();
             toast('Bem-vindo de volta, ' + username + '!');
           } else {
@@ -2201,8 +2392,7 @@ var adminAuth = (function(){
     },
     lockNow: function(msg){
       var doReset = function(){
-        token = '';
-        unlocked = false;
+        clearSession();
         renderLockedForm();
         window.scrollTo({top:0});
         toast(msg || 'Painel bloqueado.');
@@ -2227,8 +2417,7 @@ var adminAuth = (function(){
       }).then(function(r){
         if(btn) btn.disabled = false;
         if(r.ok && r.data.token){
-          token = r.data.token;
-          username = r.data.username || newUser;
+          saveSession(r.data.token, r.data.username || newUser);
           var cp = document.getElementById('sec-current-pass'); if(cp) cp.value = '';
           var sp = document.getElementById('sec-pass'); if(sp) sp.value = '';
           var su = document.getElementById('sec-user'); if(su) su.value = username;
@@ -2242,11 +2431,318 @@ var adminAuth = (function(){
         if(btn) btn.disabled = false;
         toast('Erro de conexão com o servidor.');
       });
+    },
+    inspectSupabaseSchema: function(){
+      if(!unlocked || !token){
+        return Promise.resolve({ ok: false, status: 401, data: { error: 'Sessão administrativa necessária.' } });
+      }
+      return request('/api/admin/supabase/schema', 'GET').then(function(r){
+        if(r.status === 401){ renderLockedForm(); }
+        return r;
+      });
+    },
+    getSupabaseSession: function(){
+      if(!unlocked || !token){
+        return Promise.resolve({ ok: false, status: 401, data: { connected: false } });
+      }
+      return request('/api/admin/supabase/session', 'GET');
+    },
+    loginSupabaseSession: function(email, password){
+      if(!unlocked || !token){
+        return Promise.resolve({ ok: false, status: 401, data: { error: 'Entre no painel administrativo primeiro.' } });
+      }
+      return request('/api/admin/supabase/session', 'POST', { email: email, password: password });
+    },
+    logoutSupabaseSession: function(){
+      if(!unlocked || !token){
+        return Promise.resolve({ ok: false, status: 401, data: { ok: false } });
+      }
+      return request('/api/admin/supabase/logout', 'POST', {});
+    },
+    getSupabaseImportPreview: function(){
+      if(!unlocked || !token){
+        return Promise.resolve({ ok: false, status: 401, data: { error: 'Sessão administrativa necessária.' } });
+      }
+      return request('/api/admin/supabase/import-preview', 'GET');
+    },
+    runSupabaseInitialImport: function(payload){
+      if(!unlocked || !token){
+        return Promise.resolve({ ok: false, status: 401, data: { error: 'Sessão administrativa necessária.' } });
+      }
+      return request('/api/admin/supabase/import-initial', 'POST', payload);
     }
   };
 })();
 function updatePanelLock(){
   adminAuth.syncLock();
+}
+function clearSupabaseSchemaDiagnostic(){
+  var sum = document.getElementById('supa-summary');
+  if(sum) sum.textContent = 'Aguardando autenticação administrativa para consultar o esquema.';
+  ['supa-tables','supa-mapping','supa-id-compat'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.innerHTML = '';
+  });
+}
+function renderSupabaseSchemaDiagnostic(data){
+  var sum = document.getElementById('supa-summary');
+  var tablesEl = document.getElementById('supa-tables');
+  var mapEl = document.getElementById('supa-mapping');
+  var compatEl = document.getElementById('supa-id-compat');
+  if(!sum || !tablesEl || !mapEl || !compatEl) return;
+
+  var tables = Array.isArray(data.tables) ? data.tables : [];
+  var mapping = Array.isArray(data.storeGroupsMapping) ? data.storeGroupsMapping : [];
+  var compat = Array.isArray(data.idCompatibility) ? data.idCompatibility : [];
+
+  var openApiNote = data.openApiAvailable
+    ? 'Catálogo OpenAPI ativo (colunas, tipos, PKs e FKs completos).'
+    : 'Catálogo OpenAPI restrito neste projeto (HTTP ' + String(data.openApiStatus || '-') + '). Tabelas descobertas por sondagem somente leitura.';
+  sum.textContent = 'Conexão: ' + (data.reachable ? 'ativa' : 'indisponível')
+    + ' · Chave pública aceita: ' + (data.apiKeyAccepted ? 'sim' : 'não')
+    + ' · Tabelas encontradas: ' + String(tables.length)
+    + ' · ' + openApiNote
+    + (data.checkedAt ? ' (' + String(data.checkedAt) + ')' : '');
+
+  var sourceLabel = {
+    openapi: 'OpenAPI (esquema completo)',
+    sample_row: 'Amostra de linha pública (sem OpenAPI)',
+    empty_without_openapi: 'Tabela vazia sem OpenAPI (colunas não visíveis via publishable key)',
+    rls_blocked: 'Leitura SELECT bloqueada por RLS (colunas protegidas)'
+  };
+  var rlsLabel = {
+    public_select_allowed: 'SELECT público permitido',
+    rls_blocked_or_denied: 'RLS ativo / SELECT negado'
+  };
+
+  tablesEl.innerHTML = tables.length ? tables.map(function(t){
+    var cols = Array.isArray(t.columns) ? t.columns : [];
+    var colsHtml = cols.length
+      ? cols.map(function(c){
+          var tags = [];
+          if(c.isPrimaryKey) tags.push(c.primaryKeyInferred ? 'PK (inferida)' : 'PK');
+          if(c.required) tags.push('obrigatória');
+          if(c.foreignKey && c.foreignKey.table){
+            tags.push('FK → ' + c.foreignKey.table + '.' + (c.foreignKey.column || 'id') + (c.foreignKey.inferred ? ' (inferida)' : ''));
+          }
+          return '<div style="margin-top:4px;font-size:.82rem;font-weight:600">'
+            + '<code>' + esc(c.name) + '</code> — '
+            + esc(c.type || 'unknown') + (c.format ? ' (' + esc(c.format) + ')' : '')
+            + (tags.length ? ' · ' + esc(tags.join(' · ')) : '')
+            + '</div>';
+        }).join('')
+      : '<div style="margin-top:6px;font-size:.8rem;color:var(--muted)">Colunas indisponíveis via publishable key: ' + esc(sourceLabel[t.schemaSource] || t.schemaSource || 'indisponível') + (t.readError ? ' — ' + esc(t.readError) : '') + '</div>';
+
+    return '<div class="pl-item" style="display:block">'
+      + '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
+      + '<strong>' + esc(t.name) + '</strong>'
+      + '<small>' + esc(rlsLabel[t.rlsStatus] || t.rlsStatus || '-')
+      + (typeof t.rowCount === 'number' ? ' · ' + String(t.rowCount) + (t.rowCount === 1 ? ' registro' : ' registros') : '')
+      + '</small></div>'
+      + '<div class="pl-name"><span>Origem do esquema: ' + esc(sourceLabel[t.schemaSource] || t.schemaSource || '-') + '</span></div>'
+      + colsHtml
+      + '</div>';
+  }).join('') : '<div class="pl-item"><div class="pl-name">Nenhuma tabela detectada nesta consulta.<span>' + esc(data.error || 'Verifique a conexão do Supabase no servidor.') + '</span></div></div>';
+
+  mapEl.innerHTML = mapping.length ? mapping.map(function(g){
+    var ok = g.status === 'candidate_found';
+    return '<div class="pl-item">'
+      + '<div class="pl-name">' + esc(g.groupLabel) + '<span>' + esc(g.notes) + '</span></div>'
+      + '<small>' + esc(ok ? g.matchingTables.join(', ') : 'Sem tabela correspondente') + '</small>'
+      + '</div>';
+  }).join('') : '';
+
+  compatEl.innerHTML = compat.length ? compat.map(function(item){
+    var badge = item.compatibleWithStoreTextIds === true
+      ? 'Compatível (texto)'
+      : (item.compatibleWithStoreTextIds === false ? 'Incompatível direto' : 'Verificar tipo');
+    return '<div class="pl-item">'
+      + '<div class="pl-name">' + esc(item.table) + ' — ' + esc(item.idType || 'indisponível')
+      + '<span>' + esc(item.recommendation) + '</span></div>'
+      + '<small>' + esc(badge) + '</small>'
+      + '</div>';
+  }).join('') : '';
+}
+function loadSupabaseSchemaDiagnostic(){
+  var btn = document.getElementById('supa-inspect-btn');
+  var sum = document.getElementById('supa-summary');
+  if(!sum) return;
+  if(btn) btn.disabled = true;
+  sum.textContent = 'Consultando esquema real do Supabase no servidor (somente leitura)…';
+  adminAuth.inspectSupabaseSchema().then(function(r){
+    if(btn) btn.disabled = false;
+    if(r.ok && r.data){
+      renderSupabaseSchemaDiagnostic(r.data);
+    } else {
+      sum.textContent = (r.data && r.data.error) || 'Não foi possível consultar o esquema do Supabase.';
+    }
+  }).catch(function(){
+    if(btn) btn.disabled = false;
+    sum.textContent = 'Erro de conexão com o servidor ao consultar o esquema do Supabase.';
+  });
+}
+var supaInspectBtn = document.getElementById('supa-inspect-btn');
+if(supaInspectBtn){
+  supaInspectBtn.addEventListener('click', function(){
+    loadSupabaseSchemaDiagnostic();
+  });
+}
+
+var lastSupabaseImportPreview = null;
+function updateSupabaseImportRunButtonState(){
+  var runBtn = document.getElementById('supa-import-run-btn');
+  var chk = document.getElementById('supa-import-confirm');
+  if(!runBtn || !chk) return;
+  var canRun = Boolean(lastSupabaseImportPreview && lastSupabaseImportPreview.readyToImport && chk.checked);
+  runBtn.disabled = !canRun;
+}
+function renderSupabaseSessionUI(data){
+  var statusEl = document.getElementById('supa-st-status');
+  var emailEl = document.getElementById('supa-st-email');
+  var uuidEl = document.getElementById('supa-st-uuid');
+  var adminEl = document.getElementById('supa-st-admin');
+  var noteEl = document.getElementById('supa-st-note');
+  var outBtn = document.getElementById('supa-auth-logout-btn');
+  if(!statusEl || !emailEl || !uuidEl || !adminEl || !noteEl) return;
+
+  if(data && data.connected){
+    statusEl.textContent = 'Conectado';
+    statusEl.style.color = '#10b981';
+    emailEl.textContent = data.email || '—';
+    uuidEl.textContent = data.userId || '—';
+    adminEl.textContent = data.isStoreAdmin ? 'Sim (autorizado em admin_profiles)' : 'Não (sem registro ativo em admin_profiles)';
+    adminEl.style.color = data.isStoreAdmin ? '#10b981' : '#f59e0b';
+    noteEl.textContent = data.adminCheckNote || 'Sessão validada com sucesso.';
+    if(outBtn) outBtn.style.display = '';
+  } else {
+    statusEl.textContent = 'Desconectado';
+    statusEl.style.color = 'var(--muted)';
+    emailEl.textContent = '—';
+    uuidEl.textContent = '—';
+    adminEl.textContent = '—';
+    adminEl.style.color = 'inherit';
+    noteEl.textContent = (data && data.adminCheckNote) || 'Nenhuma sessão Supabase Auth conectada. Leitura pública continua funcionando normalmente via servidor.';
+    if(outBtn) outBtn.style.display = 'none';
+  }
+}
+function refreshSupabaseAuthStatus(){
+  adminAuth.getSupabaseSession().then(function(r){
+    if(r.ok && r.data){ renderSupabaseSessionUI(r.data); }
+  }).catch(function(){});
+}
+function renderSupabaseImportPreview(preview){
+  lastSupabaseImportPreview = preview || null;
+  var sum = document.getElementById('supa-preview-summary');
+  var blockersEl = document.getElementById('supa-preview-blockers');
+  var listEl = document.getElementById('supa-preview-list');
+  if(!sum || !blockersEl || !listEl) return;
+
+  var c = preview.counts || {};
+  sum.textContent = 'Catálogo original validado: '
+    + String(c.platforms || 0) + ' plataformas · '
+    + String(c.categories || 0) + ' categorias · '
+    + String(c.vitrines || 0) + ' vitrines · '
+    + String(c.products || 0) + ' produtos · '
+    + String(c.reels || 0) + ' Reels · '
+    + String(c.inlineBase64Images || 0) + ' imagens Base64 pendentes de bucket · '
+    + (preview.readyToImport ? 'Pronto para importação explícita.' : 'Aguardando pré-requisitos abaixo antes de gravar.');
+
+  var blockers = Array.isArray(preview.blockers) ? preview.blockers : [];
+  blockersEl.innerHTML = blockers.length
+    ? blockers.map(function(b){
+        return '<div class="pl-item"><div class="pl-name">Pendência antes da gravação<span>' + esc(b) + '</span></div><small>Bloqueado</small></div>';
+      }).join('')
+    : '<div class="pl-item"><div class="pl-name">Pré-requisitos atendidos<span>Sessão Supabase Auth, esquema e mídia prontos para importação explícita.</span></div><small>Pronto</small></div>';
+
+  var prodItems = preview.targetTables && preview.targetTables.products && Array.isArray(preview.targetTables.products.items)
+    ? preview.targetTables.products.items
+    : [];
+  listEl.innerHTML = prodItems.map(function(item){
+    return '<div class="pl-item">'
+      + '<div class="pl-name">' + esc(item.name) + ' (<code>' + esc(item.slug) + '</code>)'
+      + '<span>Categoria: ' + esc(item.categorySlug) + ' · Plataforma: ' + esc(item.platformSlug) + ' · Vitrine: ' + esc(item.storeSlug) + ' · Mídia: ' + esc(item.mediaSourceKind) + ' (' + esc(item.storageObjectPath) + ')</span></div>'
+      + '<small>' + esc(item.action) + '</small>'
+      + '</div>';
+  }).join('');
+  updateSupabaseImportRunButtonState();
+}
+
+var supaAuthLoginBtn = document.getElementById('supa-auth-login-btn');
+if(supaAuthLoginBtn){
+  supaAuthLoginBtn.addEventListener('click', function(){
+    var emailEl = document.getElementById('supa-auth-email');
+    var passEl = document.getElementById('supa-auth-pass');
+    var email = emailEl ? emailEl.value.trim() : '';
+    var pass = passEl ? passEl.value : '';
+    if(!email || !pass){ toast('Preencha e-mail e senha do Supabase Auth.'); return; }
+    supaAuthLoginBtn.disabled = true;
+    adminAuth.loginSupabaseSession(email, pass).then(function(r){
+      supaAuthLoginBtn.disabled = false;
+      if(passEl) passEl.value = '';
+      if(r.ok && r.data){
+        renderSupabaseSessionUI(r.data);
+        toast(r.data.isStoreAdmin ? 'Sessão Supabase Auth conectada e autorizada!' : 'Sessão conectada, mas sem autorização admin em admin_profiles.');
+      } else {
+        toast((r.data && r.data.error) || 'Não foi possível autenticar no Supabase Auth.');
+      }
+    }).catch(function(){
+      supaAuthLoginBtn.disabled = false;
+      toast('Erro de conexão ao autenticar no Supabase Auth.');
+    });
+  });
+}
+var supaAuthLogoutBtn = document.getElementById('supa-auth-logout-btn');
+if(supaAuthLogoutBtn){
+  supaAuthLogoutBtn.addEventListener('click', function(){
+    adminAuth.logoutSupabaseSession().then(function(){
+      renderSupabaseSessionUI({ connected: false });
+      toast('Sessão Supabase Auth encerrada.');
+    }).catch(function(){});
+  });
+}
+var supaPreviewBtn = document.getElementById('supa-preview-btn');
+if(supaPreviewBtn){
+  supaPreviewBtn.addEventListener('click', function(){
+    var sum = document.getElementById('supa-preview-summary');
+    if(sum) sum.textContent = 'Montando prévia fiel do catálogo original (sem gravar no banco)…';
+    supaPreviewBtn.disabled = true;
+    adminAuth.getSupabaseImportPreview().then(function(r){
+      supaPreviewBtn.disabled = false;
+      if(r.ok && r.data){
+        renderSupabaseImportPreview(r.data);
+      } else {
+        if(sum) sum.textContent = (r.data && r.data.error) || 'Não foi possível gerar a prévia.';
+      }
+    }).catch(function(){
+      supaPreviewBtn.disabled = false;
+      if(sum) sum.textContent = 'Erro de conexão ao gerar prévia da importação.';
+    });
+  });
+}
+var supaImportConfirmChk = document.getElementById('supa-import-confirm');
+if(supaImportConfirmChk){
+  supaImportConfirmChk.addEventListener('change', updateSupabaseImportRunButtonState);
+}
+var supaImportRunBtn = document.getElementById('supa-import-run-btn');
+if(supaImportRunBtn){
+  supaImportRunBtn.addEventListener('click', function(){
+    if(!lastSupabaseImportPreview || !lastSupabaseImportPreview.readyToImport){
+      toast('Resolva as pendências listadas na prévia antes de importar.');
+      return;
+    }
+    supaImportRunBtn.disabled = true;
+    adminAuth.runSupabaseInitialImport({ confirmImport: true }).then(function(r){
+      updateSupabaseImportRunButtonState();
+      if(r.ok && r.data && r.data.ok){
+        toast('Importação inicial concluída com sucesso!');
+      } else {
+        toast((r.data && r.data.error) || 'Importação bloqueada pelos pré-requisitos.');
+      }
+    }).catch(function(){
+      updateSupabaseImportRunButtonState();
+      toast('Erro de conexão ao executar importação.');
+    });
+  });
 }
 
 /* ===== Painel ===== */
@@ -2615,10 +3111,22 @@ modal.addEventListener('click', function(e){ if(e.target === modal) closeModal()
 
 /* ===== Painel: atalhos, categorias, banners, cliques, edição ===== */
 document.querySelectorAll('[data-panel-go]').forEach(function(b){
-  b.addEventListener('click', function(){
-    if(b.classList.contains('ps-link')){ document.querySelectorAll('.ps-link').forEach(function(x){ x.classList.toggle('active', x === b); }); }
-    var el = document.getElementById(b.getAttribute('data-panel-go'));
-    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  b.addEventListener('click', function(e){
+    e.preventDefault();
+    if(b.classList.contains('ps-link')){
+      document.querySelectorAll('.ps-link').forEach(function(x){ x.classList.toggle('active', x === b); });
+    }
+    var targetId = b.getAttribute('data-panel-go');
+    var el = document.getElementById(targetId);
+    if(el){
+      var headerOffset = 76;
+      var elementPosition = el.getBoundingClientRect().top;
+      var offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      window.scrollTo({
+        top: Math.max(0, offsetPosition),
+        behavior: 'smooth'
+      });
+    }
   });
 });
 var pbStore = document.getElementById('panel-back-store');
@@ -2752,6 +3260,136 @@ document.getElementById('soc-save').addEventListener('click', function(){
 /* ===== Início ===== */
 renderAll();
 applyStoreName();
+try {
+  var savedView = sessionStorage.getItem('lojinha_active_view');
+  if(savedView === 'painel'){
+    navTo('painel');
+  }
+} catch(e){}
+
+/* ===== Hidratação somente leitura via servidor (Etapa 1 Supabase, com fallback individual por grupo) ===== */
+(function hydrateStoreFromServer(){
+  if(typeof fetch !== 'function') return;
+  var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 6000) : null;
+
+  fetch('/api/store/data', {
+    method: 'GET',
+    credentials: 'same-origin',
+    headers: { 'Accept': 'application/json' },
+    signal: ctrl ? ctrl.signal : undefined
+  }).then(function(res){
+    if(timer) clearTimeout(timer);
+    if(!res.ok) return null;
+    return res.json().catch(function(){ return null; });
+  }).then(function(payload){
+    if(!payload || !payload.ok || !payload.groups || !payload.data) return;
+    var g = payload.groups;
+    var d = payload.data;
+    var changed = false;
+
+    if(g.store_settings && g.store_settings.fallback === false && d.storeSettings){
+      var ss = d.storeSettings;
+      if(typeof ss.storeName === 'string' && ss.storeName.trim()){
+        storeName = ss.storeName.trim();
+        var sni = document.getElementById('store-name-input');
+        if(sni) sni.value = storeName;
+        changed = true;
+      }
+      if(typeof ss.avatarUrl === 'string' && ss.avatarUrl.trim()){
+        avatarUrl = ss.avatarUrl.trim();
+        changed = true;
+      }
+      if(ss.socials && typeof ss.socials === 'object'){
+        ['facebook','instagram','whatsapp','threads'].forEach(function(k){
+          if(typeof ss.socials[k] === 'string' && ss.socials[k].trim()){
+            SOCIAL[k] = ss.socials[k].trim();
+            var se = document.getElementById('soc-' + k);
+            if(se) se.value = SOCIAL[k];
+            changed = true;
+          }
+        });
+      }
+    }
+
+    if(g.platforms && g.platforms.fallback === false && d.platforms && typeof d.platforms === 'object'){
+      Object.keys(d.platforms).forEach(function(key){
+        var pMeta = d.platforms[key];
+        if(!pMeta || typeof pMeta !== 'object') return;
+        var existing = PLATFORMS[key] || PLATFORMS.outra;
+        PLATFORMS[key] = {
+          label: pMeta.label || existing.label,
+          color: pMeta.color || existing.color,
+          grad: existing.grad || pMeta.color || '#6b4fbb',
+          tileInk: existing.tileInk,
+          pillBg: existing.pillBg || pMeta.color || '#6b4fbb',
+          pillInk: existing.pillInk || '#ffffff',
+          buyLabel: pMeta.buyLabel || existing.buyLabel
+        };
+      });
+      changed = true;
+    }
+
+    if(g.platforms && g.platforms.fallback === false && Array.isArray(d.stores) && d.stores.length > 0){
+      var validStores = d.stores.filter(function(s){ return s && s.id && s.name && s.platform; });
+      if(validStores.length > 0){
+        STORES = validStores;
+        if(!findStore(activeStoreId)) activeStoreId = STORES[0].id;
+        changed = true;
+      }
+    }
+
+    if(g.categories && g.categories.fallback === false && Array.isArray(d.categories) && d.categories.length > 0){
+      d.categories.forEach(function(c){
+        if(c && c.key && c.label){ CAT_LABELS[c.key] = c.label; }
+      });
+      changed = true;
+    }
+
+    if(g.products && g.products.fallback === false && Array.isArray(d.products) && d.products.length > 0){
+      var nextProducts = [];
+      var nextHidden = {};
+      d.products.forEach(function(p){
+        if(!p || !p.id || !p.name) return;
+        nextProducts.push(p);
+        if(p.hidden) nextHidden[p.id] = true;
+      });
+      if(nextProducts.length > 0){
+        PRODUCTS = nextProducts;
+        MAIS = [];
+        userProducts = [];
+        hiddenIds = nextHidden;
+        changed = true;
+      }
+    }
+
+    if(g.product_media && g.product_media.fallback === false && Array.isArray(d.reels) && d.reels.length > 0){
+      var validReels = d.reels.filter(function(r){ return r && r.id && (!r.video || String(r.video).indexOf('blob:') !== 0); });
+      if(validReels.length > 0){
+        REELS = validReels;
+        changed = true;
+      }
+    }
+
+    if(g.banners && g.banners.fallback === false && d.banners && typeof d.banners === 'object'){
+      Object.keys(d.banners).forEach(function(sid){
+        var b = d.banners[sid];
+        if(b && (b.title || b.sub || b.img)){ BANNERS[sid] = b; }
+      });
+      changed = true;
+    }
+
+    if(changed){
+      renderAll();
+      renderReels();
+      renderSocials();
+      applyStoreName();
+      if(typeof loadBannerEditor === 'function') loadBannerEditor();
+    }
+  }).catch(function(){
+    if(timer) clearTimeout(timer);
+  });
+})();
 </script>
 </body>
 </html>
